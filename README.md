@@ -115,4 +115,6 @@ Every machine-specific path is an environment variable with a safe default
 
 ## License
 
-MIT.
+[AGPL-3.0](LICENSE). The stubs in `src/marshall/_grpc/` are generated from
+[DCS-gRPC](https://github.com/DCS-gRPC/rust-server) (AGPL-3.0). No DCS files are
+included; `tools/import_beacons.py` reads them from your own install.

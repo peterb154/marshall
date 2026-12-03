@@ -4,7 +4,8 @@ version = "0.1.0"
 description = "Procedural radio ATC, mission generation and kneeboard charts for flight sims"
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "MIT" }
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
 authors = [{ name = "peterb154" }]
 # core / atc and the chart *generators* are pure-Python (stdlib only), so the
 # brain stays testable in plain text with no install. Only two things pull deps:

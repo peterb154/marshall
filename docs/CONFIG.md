@@ -142,7 +142,7 @@ He flies the headings.
 Reference data is seeded, never authored. Every row should be traceable to
 something a pilot could also look at:
 
-    the sim itself      `Beacons.lua` (vendored under vendor/dcs/), and
+    the sim itself      `Beacons.lua` (in your DCS install), and
                         DCS-gRPC for anything positional -- the projection is
                         the sim's, never ours (see `push_fixes` on why: a
                         flat-earth offset was 7.6 nm wrong at 50 nm)
