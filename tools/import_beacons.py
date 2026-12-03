@@ -8,8 +8,11 @@ transmitter carrying its callsign, its frequency, its type and BOTH FRAMES of
 its position -- `position` in DCS metres and `positionGeo` in lat/lon. Nothing
 has to be projected, transcribed off a plate, or guessed.
 
-    uv run python tools/import_beacons.py caucasus
-    uv run python tools/import_beacons.py nevada --write
+    uv run python tools/import_beacons.py caucasus <path to Beacons.lua>
+    uv run python tools/import_beacons.py nevada <path to Beacons.lua> --write
+
+The file is in your own DCS install, at
+`Mods/terrains/<Theatre>/Beacons.lua`. It is not ours to ship.
 
 WHY THIS MATTERS MORE THAN IT LOOKS. A pilot can fly to exactly two kinds of
 place -- a steerpoint in his cartridge, and a navaid he can TUNE -- so the
@@ -95,7 +98,7 @@ def as_toml(rows: list[dict], terrain: str) -> str:
     out = [
         "", "# --- navaids ----------------------------------------------------------------",
         "#",
-        f"# Imported from `vendor/dcs/{terrain}-Beacons.lua` by",
+        f"# Imported from the DCS install's {terrain} `Beacons.lua` by",
         "# `tools/import_beacons.py`. The sim's own data, in the sim's own",
         "# frames -- nothing here was projected, transcribed or guessed, which is",
         "# why re-running the tool is the way to update it rather than editing",
@@ -126,14 +129,15 @@ def main(argv=None) -> int:
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("theatre", help="caucasus, nevada, ...")
+    ap.add_argument("beacons", type=Path,
+                    help="your DCS install's Beacons.lua for this theatre")
     ap.add_argument("--write", action="store_true",
                     help="append to config/theatres/<theatre>.toml")
     args = ap.parse_args(argv)
 
-    src = ROOT / "vendor" / "dcs" / f"{args.theatre}-Beacons.lua"
-    if not src.exists():
-        print(f"!! no {src.name} vendored. See vendor/dcs/README.md",
-              file=sys.stderr)
+    src = args.beacons
+    if not src.is_file():
+        print(f"!! no such file: {src}", file=sys.stderr)
         return 2
     rows = beacons(src)
     print(f"{len(rows)} tunable navaids in {src.name}", file=sys.stderr)

@@ -511,7 +511,7 @@ class ApproachProfile:
     # he cannot check, which is worse than being given none.
     #
     # THE REAL PLATES IN THIS THEATRE DO NOT NAME THEIRS. Batumi's AIP ILS
-    # (AD 2.UGSB-IAC-12-ILSy, kneeboard/plates/ugsb-ils-12.png) labels its
+    # (AD 2.UGSB-IAC-12-ILSy) labels its
     # fixes by FUNCTION and identifies them by DME:
     #
     #     IF    ILU D11.0 / BTM D11.9   2000'
@@ -562,7 +562,7 @@ class ApproachProfile:
     field_thr_elev_ft: int = 0   # runway threshold, which is lower than the ARP
 
     # The real published chart this profile is transcribed from, if we have it.
-    # Scanned plate under kneeboard/plates/, and the chart's own name so a
+    # The scan's filename (scans are not in the repo) and the chart's own name so a
     # disagreement can be traced back to a page of a real document. Optional:
     # a field with no scan still flies, it just has no scan on the kneeboard.
     plate_png: str = ""

@@ -436,7 +436,7 @@ faf_label = "the final approach point"
 glidepath_deg = 3.0
 rdh_ft = 50
 field_thr_elev_ft = 17
-plate_png = "ugsb-ils-12.png"
+plate_png = ""
 chart_name = "AD 2.UGSB-IAC-12-ILSy, AIRAC AMDT 02/2023"
 altimeter_datum = "QFE"
 descent_table = [[6.0, 2010], [5.0, 1682], [4.0, 1355], [3.0, 1031], [2.0, 708], [1.0, 387]]
@@ -505,7 +505,7 @@ faf_label = "the final approach point"
 glidepath_deg = 3.0
 rdh_ft = 51
 field_thr_elev_ft = 17
-plate_png = "ugsb-ils-12.png"
+plate_png = ""
 chart_name = "AD 2.UGSB-IAC-12-ILSy, AIRAC AMDT 05/25"
 altimeter_datum = "QFE"
 descent_table = [[6.0, 2010], [5.0, 1682], [4.0, 1355], [3.0, 1031], [2.0, 708], [1.0, 387]]
@@ -702,7 +702,7 @@ mhz = 128.0
 
 # --- navaids ----------------------------------------------------------------
 #
-# Imported from `vendor/dcs/caucasus-Beacons.lua` by
+# Imported from the DCS install's caucasus `Beacons.lua` by
 # `tools/import_beacons.py`. The sim's own data, in the sim's own
 # frames -- nothing here was projected, transcribed or guessed, which is
 # why re-running the tool is the way to update it rather than editing

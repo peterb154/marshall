@@ -505,7 +505,7 @@ era = "modern"
 
 # --- navaids ----------------------------------------------------------------
 #
-# Imported from `vendor/dcs/nevada-Beacons.lua` by
+# Imported from the DCS install's nevada `Beacons.lua` by
 # `tools/import_beacons.py`. The sim's own data, in the sim's own
 # frames -- nothing here was projected, transcribed or guessed, which is
 # why re-running the tool is the way to update it rather than editing
